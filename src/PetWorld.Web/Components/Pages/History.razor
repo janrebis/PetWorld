@@ -1,0 +1,40 @@
+@page "/historia"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using PetWorld.Application.Abstractions
+@using PetWorld.Domain.Entities
+@inject IChatInteractionRepository Repository
+
+<h1>Historia rozmów</h1>
+<p class="subtitle">Wszystkie pytania i odpowiedzi zapisane w bazie danych.</p>
+
+@if (_loading)
+{
+    <div class="card">Ładowanie historii...</div>
+}
+else if (_items.Count == 0)
+{
+    <div class="card">Brak zapisanych rozmów. Zadaj pierwsze pytanie na stronie Czat.</div>
+}
+else
+{
+    <div class="card grid-card">
+        <QuickGrid Items="@_items.AsQueryable()" Class="grid">
+            <PropertyColumn Property="@(x => x.CreatedAt)" Title="Data" Format="yyyy-MM-dd HH:mm" Sortable="true" />
+            <PropertyColumn Property="@(x => x.Question)" Title="Pytanie" />
+            <PropertyColumn Property="@(x => x.Answer)" Title="Odpowiedź" />
+            <PropertyColumn Property="@(x => x.IterationCount)" Title="Liczba iteracji" Sortable="true" />
+        </QuickGrid>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<ChatInteraction> _items = Array.Empty<ChatInteraction>();
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _items = await Repository.GetAllAsync();
+        _loading = false;
+    }
+}

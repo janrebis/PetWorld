@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Warstwa Domain jest najbardziej wewnętrznym kręgiem cebuli:
+       NIE ma tu żadnych referencji do innych projektów ani pakietów NuGet. -->
+
+</Project>

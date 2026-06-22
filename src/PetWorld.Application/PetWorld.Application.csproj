@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Application zależy WYŁĄCZNIE od Domain (krąg do wewnątrz). -->
+    <ProjectReference Include="..\PetWorld.Domain\PetWorld.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Same abstrakcje DI i logowania - to lekkie kontrakty, nie konkretny framework. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>

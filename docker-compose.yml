@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-petworld}
+      MYSQL_USER: ${MYSQL_USER:-petworld}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-petworld}
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-rootpass}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:8080"
+    environment:
+      ConnectionStrings__Default: "Server=db;Port=3306;Database=${MYSQL_DATABASE:-petworld};User=${MYSQL_USER:-petworld};Password=${MYSQL_PASSWORD:-petworld};"
+      AI__Provider: ${AI_PROVIDER:-OpenAI}
+      AI__Model: ${AI_MODEL:-gpt-4o-mini}
+      AI__ApiKey: ${AI_API_KEY:-}
+      AI__Endpoint: ${AI_ENDPOINT:-}
+
+volumes:
+  dbdata:

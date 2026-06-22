@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Środowisko / sekrety
+.env
+
+# OS
+.DS_Store
+Thumbs.db

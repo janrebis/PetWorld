@@ -1,0 +1,69 @@
+@page "/"
+@rendermode InteractiveServer
+@using PetWorld.Application.Abstractions
+@using PetWorld.Application.Models
+@inject IChatAssistant Assistant
+
+<h1>Czat z asystentem</h1>
+<p class="subtitle">Zadaj pytanie o produkty dla zwierząt - asystent dobierze coś z katalogu.</p>
+
+<div class="card">
+    <label for="question" class="label">Twoje pytanie</label>
+    <textarea id="question"
+              class="textarea"
+              @bind="_question"
+              rows="3"
+              placeholder="np. Czym karmić kociaka? Jaki drapak dla kota wybrać?"
+              disabled="@_isLoading"></textarea>
+
+    <button class="btn" @onclick="SendAsync" disabled="@(_isLoading || string.IsNullOrWhiteSpace(_question))">
+        @(_isLoading ? "Generuję odpowiedź..." : "Wyślij")
+    </button>
+</div>
+
+@if (_error is not null)
+{
+    <div class="alert alert-error">@_error</div>
+}
+
+@if (_result is not null)
+{
+    <div class="card answer">
+        <div class="answer-header">
+            <span class="badge">Odpowiedź</span>
+            <span class="iterations">Liczba iteracji Writer-Critic: <strong>@_result.Iterations</strong></span>
+        </div>
+        <div class="answer-body">@_result.Answer</div>
+    </div>
+}
+
+@code {
+    private string _question = string.Empty;
+    private bool _isLoading;
+    private string? _error;
+    private AssistantResult? _result;
+
+    private async Task SendAsync()
+    {
+        _error = null;
+        _result = null;
+
+        if (string.IsNullOrWhiteSpace(_question))
+            return;
+
+        _isLoading = true;
+        try
+        {
+            _result = await Assistant.AskAsync(_question);
+        }
+        catch (Exception ex)
+        {
+            // Najczęstszy przypadek: brak/niepoprawny klucz API. Pokazujemy zrozumiały komunikat.
+            _error = "Nie udało się uzyskać odpowiedzi: " + ex.Message;
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+}
