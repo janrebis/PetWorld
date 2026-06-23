@@ -70,23 +70,23 @@ AI_API_KEY=...
 Cztery projekty, zależności skierowane **do środka** – w stronę domeny:
 
 ```
-        ┌─────────────────────────────────────────────┐
-        │                  PetWorld.Web                │  Blazor Server (UI)
-        │  Strony: Czat, Historia • DI композиtion root │
-        └───────────────┬───────────────┬─────────────┘
-                        │               │
-                        ▼               ▼
-        ┌─────────────────────┐   ┌──────────────────────────┐
-        │ PetWorld.Application │◄──│  PetWorld.Infrastructure │
-        │  - logika Writer-    │   │  - EF Core + MySQL       │
-        │    Critic (ChatAssistant) │  - agenci AI (Agent FW)  │
-        │  - PORTY (interfejsy)│   │  - katalog produktów     │
-        └──────────┬──────────┘   └────────────┬─────────────┘
-                   │                            │
-                   ▼                            ▼
-            ┌──────────────────────────────────────┐
-            │            PetWorld.Domain            │  encje, zero zależności
-            └──────────────────────────────────────┘
+                ┌──────────────────────────────────────────────┐
+                │                  PetWorld.Web                │  Blazor Server (UI)
+                │  Strony: Czat, Historia • DI composition root│
+                └───────────────┬───────────────┬──────────────┘
+                                │               │
+                                ▼               ▼
+        ┌──────────────────────────┐     ┌──────────────────────────┐
+        │ PetWorld.Application     │ ◄── │  PetWorld.Infrastructure │
+        │  - logika Writer-        │     │  - EF Core + MySQL       │
+        │    Critic (ChatAssistant)│     │  - agenci AI (Agent FW)  │
+        │  - PORTY (interfejsy)    │     │  - katalog produktów     │
+        └──────────┬───────────────┘     └────────────┬─────────────┘
+                   │                                  │
+                   ▼                                  ▼
+                  ┌──────────────────────────────────────┐
+                  │            PetWorld.Domain           │  encje, zero zależności
+                  └──────────────────────────────────────┘
 ```
 
 Kierunek zależności (kompilacyjnych):
